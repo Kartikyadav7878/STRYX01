@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>STRYX — Global News Intelligence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #111;
+  --muted: #555;
+  --card: #f2f2f2;
+  --accent: #b00020;
+}
+.dark {
+  --bg: #0b0b0b;
+  --text: #f5f5f5;
+  --muted: #aaa;
+  --card: #1a1a1a;
+}
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+/* HEADER */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--card);
+  position: relative;
+}
+.logo {
+  font-family: Merriweather, serif;
+  font-size: 2.4rem;
+  user-select:none;
+}
+.logo span {
+  color: var(--accent);
+  user-select:none;
+}
+
+/* Bell icon left */
+.bell-icon {
+  position: absolute;
+  left: 40px;
+  font-size: 1.7rem;
+  color: var(--accent);
+  cursor: pointer;
+  user-select:none;
+  transition: color 0.3s ease;
+}
+.bell-icon:hover {
+  color: #8b0015;
+}
+
+/* Sign In & Theme toggle right */
+.header-right {
+  position: absolute;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.theme-toggle {
+  cursor: pointer;
+  font-size: 1.5rem;
+  user-select:none;
+  color: var(--accent);
+  transition: color 0.3s ease;
+}
+.theme-toggle:hover {
+  color: #8b0015;
+}
+.signin-btn {
+  background: var(--accent);
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background 0.25s ease;
+}
+.signin-btn:hover {
+  background: #8b0015;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  gap: 22px;
+  padding: 15px 40px;
+  border-bottom: 1px solid var(--card);
+  justify-content: center;
+  user-select:none;
+}
+nav div {
+  cursor: pointer;
+  opacity: 0.7;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+  font-weight: 600;
+  font-size: 1rem;
+}
+nav .active,
+nav div:hover {
+  opacity: 1;
+  color: var(--accent);
+  background-color: #f9e6e6;
+}
+
+/* LIVE FEED */
+.live-feed {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 40px;
+  background: #111;
+  color: #fff;
+  overflow: hidden;
+  user-select:none;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.live-badge {
+  color: #ff3c3c;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.live-track {
+  overflow: hidden;
+  flex: 1;
+  position: relative;
+  height: 1.2rem;
+}
+.live-text {
+  white-space: nowrap;
+  display: inline-block;
+  animation: scroll 12s linear infinite;
+  will-change: transform;
+  position: absolute;
+  left: 100%;
+  top: 0;
+}
+@keyframes scroll {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-200%); }
+}
+
+/* LAYOUT */
+.main {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 0;
+}
+/* SIDEBAR */
+.sidebar {
+  padding: 25px;
+  border-right: 1px solid var(--card);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  gap: 20px;
+}
+.sidebar h4 {
+  color: var(--accent);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  user-select:none;
+}
+.side-item {
+  margin-bottom: 18px;
+}
+.side-item span {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.side-item p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+}
+.side-item small {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* GRID */
+.container {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.card-content {
+  padding: 16px;
+}
+.source {
+  font-size: 0.75rem;
+  color: var(--muted);
+  user-select:none;
+}
+.card h3 {
+  font-family: Merriweather, serif;
+  font-size: 1.05rem;
+  margin: 8px 0;
+}
+.ai-btn {
+  color: var(--accent);
+  font-size: 0.8rem;
+  cursor: pointer;
+  user-select:none;
+}
+.summary {
+  display: none;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+.read {
+  display: block;
+  padding: 12px 16px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: var(--accent);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  user-select:none;
+}
+
+/* FOOTER */
+footer {
+  background: var(--card);
+  padding: 25px 40px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  border-top: 1px solid var(--muted);
+  user-select:none;
+}
+footer button {
+  background: var(--accent);
+  border: none;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.25s ease;
+}
+footer button:hover {
+  background: #8b0015;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+.modal-box {
+  background: var(--bg);
+  padding: 30px;
+  border-radius: 14px;
+  width: 320px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal-box input {
+  padding: 10px 14px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+}
+.modal-box button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.modal-box button:hover {
+  background: #8b0015;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="bell-icon" title="Subscribe notifications" onclick="openModal()" aria-label="Subscribe notifications">🔔</div>
+  <div class="logo" aria-label="STRYX logo">STR<span>YX</span></div>
+  <div class="header-right">
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode" aria-label="Toggle theme">🌓</div>
+    <button class="signin-btn" onclick="openSignIn()" aria-label="Sign In">Sign In</button>
+  </div>
+</header>
+
+<nav role="navigation" aria-label="News categories">
+  <div class="active" onclick="filterNews('all',this)">All</div>
+  <div onclick="filterNews('india',this)">India</div>
+  <div onclick="filterNews('world',this)">World</div>
+  <div onclick="filterNews('business',this)">Business</div>
+  <div onclick="filterNews('tech',this)">Technology</div>
+</nav>
+
+<!-- LIVE FEED -->
+<div class="live-feed" role="region" aria-live="polite" aria-atomic="true" aria-label="Live news feed">
+  <div class="live-badge">🔴 LIVE</div>
+  <div class="live-track">
+    <div class="live-text" id="liveText"></div>
+  </div>
+</div>
+
+<div class="main">
+
+  <aside class="sidebar" aria-label="Latest news">
+    <h4>LATEST NEWS</h4>
+    <div class="side-item"><span>INDIA</span><p>Ajit Pawar meets Supriya Sule</p><small>12 mins ago</small></div>
+    <div class="side-item"><span>TRENDING</span><p>Mumbai grandparents see sea</p><small>17 mins ago</small></div>
+    <div class="side-item"><span>SPORTS</span><p>PV Sindhu exits Malaysia Open</p><small>23 mins ago</small></div>
+  </aside>
+
+  <section class="container" id="news" aria-live="polite"></section>
+
+</div>
+
+<footer aria-label="Contact and complaint options">
+  <button onclick="window.open('mailto:contact@stryxnews.com', '_blank')">Contact Info</button>
+  <button onclick="window.open('https://forms.gle/your-google-form-link', '_blank')">Complaint Form</button>
+  <button onclick="window.open('mailto:tips@stryxnews.com', '_blank')">Send News Tips</button>
+</footer>
+
+<!-- Subscribe Modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">Subscribe</h3>
+    <input placeholder="Email" type="email" aria-label="Email address" />
+    <input placeholder="Password" type="password" aria-label="Password" />
+    <button onclick="closeModal()">Subscribe</button>
+  </div>
+</div>
+
+<!-- Sign In Modal -->
+<div class="modal" id="signinModal" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
+  <div class="modal-box">
+    <h3 id="signinTitle">Sign In</h3>
+    <input placeholder="Email" type="email" aria-label="Email address" />
+    <input placeholder="Password" type="password" aria-label="Password" />
+    <button onclick="closeSignIn()">Sign In</button>
+  </div>
+</div>
+
+<script>
+// Live feed
+const liveHeadlines = [
+  "India announces major infrastructure reforms",
+  "Global markets open cautiously",
+  "Climate talks resume in Europe",
+  "AI regulation bill sparks debate",
+  "Tech stocks rebound worldwide"
+];
+let i = 0;
+setInterval(() => {
+  document.getElementById("liveText").innerText = liveHeadlines[i];
+  i = (i + 1) % liveHeadlines.length;
+}, 3000);
+
+// Full article list
+const articles = [
+  {cat:"india",title:"India unveils national infrastructure plan",src:"Hindustan Times",img:"https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?auto=format&fit=crop&w=600&q=80",link:"https://www.hindustantimes.com/india-news/india-unveils-national-infrastructure-plan-101674567830748.html"},
+  {cat:"world",title:"Global leaders meet amid rising tensions",src:"BBC News",img:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=600&q=80",link:"https://www.bbc.com/news/world-61006219"},
+  {cat:"business",title:"Markets steady ahead of inflation data",src:"New York Times",img:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80",link:"https://www.nytimes.com/2023/01/09/business/markets-steady-inflation.html"},
+  {cat:"tech",title:"India releases AI governance draft",src:"India Today",img:"https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=600&q=80",link:"https://www.indiatoday.in/technology/news/story/india-ai-governance-draft-1234567-2024-01-10"},
+  {cat:"world",title:"Climate summit focuses on clean energy",src:"BBC News",img:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=80",link:"https://www.bbc.com/news/science-environment-61012345"},
+  {cat:"business",title:"Indian startups raise record funding",src:"Hindustan Times",img:"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80",link:"https://www.hindustantimes.com/business/startups-record-funding-101674567830765.html"},
+  {cat:"tech",title:"Cybersecurity risks prompt policy overhaul",src:"NYT",img:"https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",link:"https://www.nytimes.com/2023/01/09/technology/cybersecurity-risks.html"},
+  {cat:"india",title:"Monsoon outlook remains positive",src:"India Today",img:"https://images.unsplash.com/photo-1598514982885-ff1b6f8f9a1d?auto=format&fit=crop&w=600&q=80",link:"https://www.indiatoday.in/weather/monsoon-outlook-positive-2024"},
+  {cat:"world",title:"Humanitarian crisis deepens globally",src:"BBC News",img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80",link:"https://www.bbc.com/news/humanitarian-crisis"},
+  {cat:"business",title:"Exports show strong recovery",src:"Hindustan Times",img:"https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=600&q=80",link:"https://www.hindustantimes.com/business/exports-recovery-2024"},
+  {cat:"tech",title:"Semiconductor manufacturing push expands",src:"India Today",img:"https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=600&q=80",link:"https://www.indiatoday.in/technology/semiconductor-push-expands-2024"},
+  {cat:"india",title:"RBI reviews interest rate policy",src:"Hindustan Times",img:"https://images.unsplash.com/photo-1604594849809-dfedbc827105?auto=format&fit=crop&w=600&q=80",link:"https://www.hindustantimes.com/india-news/rbi-rate-policy-2024"},
+  {cat:"world",title:"Youth turnout rises in global elections",src:"BBC News",img:"https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=600&q=80",link:"https://www.bbc.com/news/elections-2024"},
+  {cat:"business",title:"Global trade outlook improves",src:"NYT",img:"https://images.unsplash.com/photo-1508385082359-f38ae991e8f2?auto=format&fit=crop&w=600&q=80",link:"https://www.nytimes.com/2024/01/09/business/global-trade-outlook.html"},
+  {cat:"tech",title:"Tech giants face antitrust scrutiny",src:"NYT",img:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",link:"https://www.nytimes.com/2024/01/10/technology/antitrust-scrutiny.html"},
+  {cat:"india",title:"Supreme Court hears landmark legal case",src:"India Today",img:"https://images.unsplash.com/photo-1601924582971-0d1e0be0640d?auto=format&fit=crop&w=600&q=80",link:"https://www.indiatoday.in/india/story/supreme-court-landmark-case"},
+  {cat:"world",title:"New climate agreement signed",src:"BBC News",img:"https://images.unsplash.com/photo-1496611656900-8c0c8f9e8f6c?auto=format&fit=crop&w=600&q=80",link:"https://www.bbc.com/news/climate-agreement"},
+  {cat:"business",title:"Tech IPOs dominate market this week",src:"Hindustan Times",img:"https://images.unsplash.com/photo-1508385082359-f38ae991e8f2?auto=format&fit=crop&w=600&q=80",link:"https://www.hindustantimes.com/business/tech-ipos-2024"}
+];
+
+// Render articles
+function render(list) {
+  const container = document.getElementById("news");
+  container.innerHTML = "";
+  list.forEach((a) => {
+    container.innerHTML += `
+    <div class="card" data-cat="${a.cat}">
+      <img src="${a.img}" alt="${a.title}" />
+      <div class="card-content">
+        <div class="source">${a.src}</div>
+        <h3>${a.title}</h3>
+        <div class="ai-btn" onclick="toggleSummary(this)">🤖 AI Summary</div>
+        <div class="summary">AI-generated contextual summary.</div>
+      </div>
+      <a class="read" href="${a.link}" target="_blank" rel="noopener noreferrer">Read original →</a>
+    </div>`;
+  });
+}
+
+// Toggle AI summary
+function toggleSummary(btn) {
+  const summary = btn.nextElementSibling;
+  summary.style.display = summary.style.display === "block" ? "none" : "block";
+}
+
+// Filter news
+function filterNews(cat, el) {
+  document.querySelectorAll("nav div").forEach((n) => n.classList.remove("active"));
+  el.classList.add("active");
+  if (cat === "all") render(articles);
+  else render(articles.filter((a) => a.cat === cat));
+}
+
+// Modal functions
+function openModal() { document.getElementById("modal").style.display = "flex"; }
+function closeModal() { document.getElementById("modal").style.display = "none"; }
+function openSignIn() { document.getElementById("signinModal").style.display = "flex"; }
+function closeSignIn() { document.getElementById("signinModal").style.display = "none"; }
+
+// Theme toggle
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+
+render(articles);
+</script>
+
+</body>
+</html>
